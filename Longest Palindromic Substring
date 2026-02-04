@@ -1,0 +1,31 @@
+class Solution:
+    def customExpand(self, l, r, s):
+        while l >= 0 and r < len(s)  and s[l] == s[r]:
+            l = l-1
+            r = r+1
+        return l+1, r-1
+            
+            
+    def getLongestPal(self, s):
+        # code here
+        start, end = 0 , 0
+        n = len(s)
+        
+        for i in range(0,n):
+            l1,r1 = self.customExpand(i,i,s)
+            l2,r2 = self.customExpand(i,i+1,s)
+           
+            if r1-l1+1 > end-start+1:
+                start = l1
+                end = r1
+              
+            if r2-l2+1 > end-start+1:
+               start = l2
+               end = r2
+
+        return s[start:end+1]
+
+            
+           
+           
+        
